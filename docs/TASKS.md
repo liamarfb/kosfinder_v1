@@ -6,7 +6,7 @@ Disusun per *vertical slice* dari `docs/PRD.md` dan `docs/ARCHITECTURE.md`. Seti
 | ID | Tujuan | Story & AC | File Boleh Diubah | Cara Menguji | Status |
 |---|---|---|---|---|---|
 | T01 | Pasang package `provider` & `supabase_flutter`, konfigurasi `--dart-define`, dan panduan di README | US01, NFR Keamanan | `pubspec.yaml`, `lib/config/supabase_config.dart`, `README.md`, `test/supabase_config_test.dart` | `flutter analyze`, `flutter test`, cek README tanpa key asli | DONE |
-| T02 | Buat model `Kos` (`fromJson`/`toInsertMap`/`toUpdateMap`) & helper `formatRupiah` | US01-AC1 | `lib/models/kos.dart`, `lib/utils/format_rupiah.dart`, `test/kos_model_test.dart` | `flutter test test/kos_model_test.dart` | TODO |
+| T02 | Buat model `Kos` (`fromJson`/`toInsertMap`/`toUpdateMap`) & helper `formatRupiah` | US01-AC1 | `lib/models/kos.dart`, `lib/utils/format_rupiah.dart`, `test/kos_model_test.dart` | `flutter test test/kos_model_test.dart` | DONE |
 | T03 | Buat `KosRepository` (abstrak + Supabase) & `KosProvider` (loading, success, empty, error) | US01-AC1, US01-AC2, US01-AC3 | `lib/repositories/kos_repository.dart`, `lib/providers/kos_provider.dart`, `test/kos_provider_test.dart` | `flutter test test/kos_provider_test.dart` (data, kosong, error) | TODO |
 | T04 | Buat `KosListScreen`, `KosDetailScreen`, `AboutScreen` (`2415051087 - Liam Arta Febrio`), & hubungkan `main.dart` | US01-AC1, US01-AC2, US01-AC3 | `lib/main.dart`, `lib/screens/kos_list_screen.dart`, `lib/screens/kos_detail_screen.dart`, `lib/screens/about_screen.dart`, `lib/widgets/kos_card.dart`, `test/widget_test.dart` | Jalankan app: daftar tampil, detail terbuka, matikan internet muncul pesan + Coba Lagi, About tampil NIM-Nama | TODO |
 
