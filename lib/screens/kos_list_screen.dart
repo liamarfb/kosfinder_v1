@@ -8,6 +8,7 @@ import '../widgets/kos_filter_sheet.dart';
 import 'about_screen.dart';
 import 'auth_screen.dart';
 import 'kos_detail_screen.dart';
+import 'my_kos_screen.dart';
 
 class KosListScreen extends StatefulWidget {
   const KosListScreen({super.key});
@@ -94,7 +95,14 @@ class _KosListScreenState extends State<KosListScreen> {
               tooltip: 'Akun Pemilik',
               icon: const Icon(Icons.account_circle, color: Colors.white),
               onSelected: (value) {
-                if (value == 'logout') _handleLogout();
+                if (value == 'my_kos') {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (_) => const MyKosScreen()),
+                  );
+                } else if (value == 'logout') {
+                  _handleLogout();
+                }
               },
               itemBuilder: (_) => [
                 PopupMenuItem<String>(
@@ -105,6 +113,16 @@ class _KosListScreenState extends State<KosListScreen> {
                   ),
                 ),
                 const PopupMenuDivider(),
+                const PopupMenuItem<String>(
+                  value: 'my_kos',
+                  child: Row(
+                    children: [
+                      Icon(Icons.home_work_outlined, size: 18),
+                      SizedBox(width: 8),
+                      Text('Kos Saya'),
+                    ],
+                  ),
+                ),
                 const PopupMenuItem<String>(
                   value: 'logout',
                   child: Row(
@@ -140,14 +158,31 @@ class _KosListScreenState extends State<KosListScreen> {
             Container(
               width: double.infinity,
               color: const Color(0xFFEFF6FF),
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-              child: Text(
-                'Masuk sebagai pemilik: ${auth.currentUser?.email ?? ''}',
-                style: const TextStyle(
-                  fontSize: 12.5,
-                  color: Color(0xFF1E3A8A),
-                  fontWeight: FontWeight.w500,
-                ),
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      'Pemilik: ${auth.currentUser?.email ?? ''}',
+                      style: const TextStyle(
+                        fontSize: 12.5,
+                        color: Color(0xFF1E3A8A),
+                        fontWeight: FontWeight.w500,
+                      ),
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ),
+                  TextButton.icon(
+                    onPressed: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(builder: (_) => const MyKosScreen()),
+                      );
+                    },
+                    icon: const Icon(Icons.home_work_outlined, size: 16),
+                    label: const Text('Kos Saya'),
+                  ),
+                ],
               ),
             ),
           _buildSearchAndFilterBar(provider),

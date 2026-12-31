@@ -26,7 +26,7 @@ Disusun per *vertical slice* dari `docs/PRD.md` dan `docs/ARCHITECTURE.md`. Seti
 | ID | Tujuan | Story & AC | File Boleh Diubah | Cara Menguji | Status |
 |---|---|---|---|---|---|
 | T09 | Tambah validasi form kos & operasi CRUD (`createKos`, `updateKos`, `deleteKos`) di `KosRepository` dan `KosProvider` | US05-AC1, US05-AC2, US06-AC1, US06-AC2, US06-AC3 | `lib/utils/kos_validator.dart`, `lib/repositories/kos_repository.dart`, `lib/providers/kos_provider.dart`, `test/kos_crud_test.dart` | `flutter test test/kos_crud_test.dart` (validasi, CRUD, error RLS ditolak) | DONE |
-| T10 | Buat `MyKosScreen` (kos milik sendiri + konfirmasi hapus) & `KosFormScreen` (tambah/ubah kos) | US05-AC1, US05-AC2, US06-AC1, US06-AC2, US06-AC3 | `lib/screens/my_kos_screen.dart`, `lib/screens/kos_form_screen.dart`, `lib/screens/kos_list_screen.dart` | Pemilik A tambah/ubah/hapus kosnya; login Pemilik B: kos Pemilik A tidak bisa diubah/dihapus | TODO |
+| T10 | Buat `MyKosScreen` (kos milik sendiri + konfirmasi hapus) & `KosFormScreen` (tambah/ubah kos) | US05-AC1, US05-AC2, US06-AC1, US06-AC2, US06-AC3 | `lib/screens/my_kos_screen.dart`, `lib/screens/kos_form_screen.dart`, `lib/screens/kos_list_screen.dart` | Pemilik A tambah/ubah/hapus kosnya; login Pemilik B: kos Pemilik A tidak bisa diubah/dihapus | DONE |
 
 ## Slice 5 — Ketersediaan Kamar (Bonus)
 | ID | Tujuan | Story & AC | File Boleh Diubah | Cara Menguji | Status |
