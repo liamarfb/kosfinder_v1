@@ -4,7 +4,7 @@ import 'package:kosfinder/main.dart';
 import 'package:kosfinder/models/kos.dart';
 import 'package:kosfinder/repositories/kos_repository.dart';
 
-class _StubKosRepository implements KosRepository {
+class _StubKosRepository extends KosRepository {
   List<Kos> items;
   bool shouldThrow;
 

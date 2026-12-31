@@ -3,7 +3,7 @@ import 'package:kosfinder/models/kos.dart';
 import 'package:kosfinder/providers/kos_provider.dart';
 import 'package:kosfinder/repositories/kos_repository.dart';
 
-class _FakeKosRepository implements KosRepository {
+class _FakeKosRepository extends KosRepository {
   List<Kos> dataToReturn = [];
   bool shouldThrow = false;
 

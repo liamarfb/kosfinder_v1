@@ -10,7 +10,9 @@ class KosProvider extends ChangeNotifier {
 
   List<Kos> _items = [];
   bool _isLoading = false;
+  bool _isSubmitting = false;
   String? _error;
+  String? _actionError;
 
   String _query = '';
   int? _maxHarga;
@@ -26,8 +28,13 @@ class KosProvider extends ChangeNotifier {
         fasilitas: _selectedFasilitas,
       );
 
+  List<Kos> itemsByOwner(String ownerId) =>
+      _items.where((k) => k.ownerId == ownerId).toList();
+
   bool get isLoading => _isLoading;
+  bool get isSubmitting => _isSubmitting;
   String? get error => _error;
+  String? get actionError => _actionError;
   bool get isEmpty => !_isLoading && _error == null && _items.isEmpty;
   bool get isFilteredEmpty =>
       !_isLoading && _error == null && _items.isNotEmpty && filteredItems.isEmpty;
@@ -63,6 +70,66 @@ class KosProvider extends ChangeNotifier {
           'Gagal memuat data kos. Periksa koneksi internet Anda lalu coba lagi.';
     } finally {
       _isLoading = false;
+      notifyListeners();
+    }
+  }
+
+  Future<bool> createKos(Kos kos) async {
+    _isSubmitting = true;
+    _actionError = null;
+    notifyListeners();
+    try {
+      final created = await _repository.createKos(kos);
+      _items = [created, ..._items];
+      return true;
+    } on KosFailure catch (e) {
+      _actionError = e.message;
+      return false;
+    } catch (_) {
+      _actionError = 'Gagal menambah kos. Periksa koneksi internet Anda.';
+      return false;
+    } finally {
+      _isSubmitting = false;
+      notifyListeners();
+    }
+  }
+
+  Future<bool> updateKos(Kos kos) async {
+    _isSubmitting = true;
+    _actionError = null;
+    notifyListeners();
+    try {
+      final updated = await _repository.updateKos(kos);
+      _items = _items.map((item) => item.id == updated.id ? updated : item).toList();
+      return true;
+    } on KosFailure catch (e) {
+      _actionError = e.message;
+      return false;
+    } catch (_) {
+      _actionError = 'Gagal mengubah kos. Periksa koneksi internet Anda.';
+      return false;
+    } finally {
+      _isSubmitting = false;
+      notifyListeners();
+    }
+  }
+
+  Future<bool> deleteKos(String kosId) async {
+    _isSubmitting = true;
+    _actionError = null;
+    notifyListeners();
+    try {
+      await _repository.deleteKos(kosId);
+      _items = _items.where((item) => item.id != kosId).toList();
+      return true;
+    } on KosFailure catch (e) {
+      _actionError = e.message;
+      return false;
+    } catch (_) {
+      _actionError = 'Gagal menghapus kos. Periksa koneksi internet Anda.';
+      return false;
+    } finally {
+      _isSubmitting = false;
       notifyListeners();
     }
   }
