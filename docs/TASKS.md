@@ -19,7 +19,7 @@ Disusun per *vertical slice* dari `docs/PRD.md` dan `docs/ARCHITECTURE.md`. Seti
 ## Slice 3 — Login Pemilik (Wajib)
 | ID | Tujuan | Story & AC | File Boleh Diubah | Cara Menguji | Status |
 |---|---|---|---|---|---|
-| T07 | Buat `AuthRepository` (abstrak + Supabase Auth) & `AuthProvider` (register, login, logout, validasi input) | US04-AC1, US04-AC2 | `lib/repositories/auth_repository.dart`, `lib/providers/auth_provider.dart`, `test/auth_provider_test.dart` | `flutter test test/auth_provider_test.dart` | TODO |
+| T07 | Buat `AuthRepository` (abstrak + Supabase Auth) & `AuthProvider` (register, login, logout, validasi input) | US04-AC1, US04-AC2 | `lib/repositories/auth_repository.dart`, `lib/providers/auth_provider.dart`, `test/auth_provider_test.dart` | `flutter test test/auth_provider_test.dart` | DONE |
 | T08 | Buat `AuthScreen` (Masuk/Daftar) & integrasi tombol akun di AppBar `KosListScreen` | US04-AC1, US04-AC2 | `lib/main.dart`, `lib/screens/auth_screen.dart`, `lib/screens/kos_list_screen.dart` | Register, login, logout di app; uji input salah; pencari tanpa login tetap bisa lihat daftar | TODO |
 
 ## Slice 4 — Tambah, Ubah, Hapus Kos Milik Sendiri (Wajib)
