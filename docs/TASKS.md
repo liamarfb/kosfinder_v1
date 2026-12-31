@@ -14,7 +14,7 @@ Disusun per *vertical slice* dari `docs/PRD.md` dan `docs/ARCHITECTURE.md`. Seti
 | ID | Tujuan | Story & AC | File Boleh Diubah | Cara Menguji | Status |
 |---|---|---|---|---|---|
 | T05 | Buat fungsi murni `filterKos` (cari area/nama case-insensitive, harga maks, tipe kos, fasilitas AND) | US02-AC1, US02-AC2, US03-AC1, US03-AC2 | `lib/utils/kos_filter.dart`, `test/kos_filter_test.dart` | `flutter test test/kos_filter_test.dart` | DONE |
-| T06 | Integrasikan search bar, filter sheet (harga/tipe/fasilitas), & pesan hasil kosong pada `KosProvider` dan `KosListScreen` | US02-AC1, US02-AC2, US03-AC1, US03-AC2 | `lib/providers/kos_provider.dart`, `lib/screens/kos_list_screen.dart`, `lib/widgets/kos_filter_sheet.dart`, `test/kos_provider_test.dart` | Cari "singaraja"/"Singaraja" hasil sama; filter maks Rp2jt & WiFi+AC; uji hasil kosong | TODO |
+| T06 | Integrasikan search bar, filter sheet (harga/tipe/fasilitas), & pesan hasil kosong pada `KosProvider` dan `KosListScreen` | US02-AC1, US02-AC2, US03-AC1, US03-AC2 | `lib/providers/kos_provider.dart`, `lib/screens/kos_list_screen.dart`, `lib/widgets/kos_filter_sheet.dart`, `test/kos_provider_test.dart` | Cari "singaraja"/"Singaraja" hasil sama; filter maks Rp2jt & WiFi+AC; uji hasil kosong | DONE |
 
 ## Slice 3 — Login Pemilik (Wajib)
 | ID | Tujuan | Story & AC | File Boleh Diubah | Cara Menguji | Status |

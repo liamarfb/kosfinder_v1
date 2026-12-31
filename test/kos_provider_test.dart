@@ -17,7 +17,7 @@ class _FakeKosRepository implements KosRepository {
 }
 
 void main() {
-  group('KosProvider (US01-AC1, US01-AC2, US01-AC3)', () {
+  group('KosProvider (US01, US02, US03)', () {
     test('US01-AC1: memuat daftar kos dengan sukses', () async {
       final repo = _FakeKosRepository()
         ..dataToReturn = const [
@@ -67,7 +67,6 @@ void main() {
       expect(provider.error, contains('Gagal memuat data kos'));
       expect(provider.items, isEmpty);
 
-      // Coba lagi saat koneksi pulih
       repo.shouldThrow = false;
       repo.dataToReturn = const [
         Kos(
@@ -87,6 +86,54 @@ void main() {
 
       expect(provider.error, isNull);
       expect(provider.items.length, 1);
+    });
+
+    test('US02 & US03: pencarian, filter harga/tipe/fasilitas AND, hasil kosong, dan reset', () async {
+      final repo = _FakeKosRepository()
+        ..dataToReturn = const [
+          Kos(
+            id: '1',
+            ownerId: 'a',
+            nama: 'Kos Singaraja Hemat',
+            area: 'Singaraja',
+            alamat: 'Jl. Ahmad Yani',
+            harga: 900000,
+            tipeKos: 'Putra',
+            fasilitas: ['WiFi', 'AC'],
+            deskripsi: '',
+            kamarTersedia: 2,
+          ),
+          Kos(
+            id: '2',
+            ownerId: 'a',
+            nama: 'Kos Singaraja Mewah',
+            area: 'Singaraja',
+            alamat: 'Jl. Udayana',
+            harga: 2500000,
+            tipeKos: 'Putra',
+            fasilitas: ['WiFi', 'AC'],
+            deskripsi: '',
+            kamarTersedia: 1,
+          ),
+        ];
+      final provider = KosProvider(repo);
+      await provider.loadKos();
+
+      provider.setQuery('singaraja');
+      expect(provider.filteredItems.length, 2);
+
+      provider.setFilters(maxHarga: 2000000, tipeKos: 'Putra', fasilitas: {'WiFi', 'AC'});
+      expect(provider.filteredItems.length, 1);
+      expect(provider.filteredItems.first.harga, 900000);
+      expect(provider.isFilteredEmpty, isFalse);
+
+      provider.setQuery('Denpasar');
+      expect(provider.filteredItems, isEmpty);
+      expect(provider.isFilteredEmpty, isTrue);
+
+      provider.resetFilters();
+      expect(provider.hasActiveFilter, isFalse);
+      expect(provider.filteredItems.length, 2);
     });
   });
 }
