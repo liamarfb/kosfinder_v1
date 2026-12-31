@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:supabase_flutter/supabase_flutter.dart';
+import 'package:supabase_flutter/supabase_flutter.dart' hide AuthUser;
 import 'config/supabase_config.dart';
+import 'providers/auth_provider.dart';
 import 'providers/kos_provider.dart';
+import 'repositories/auth_repository.dart';
 import 'repositories/kos_repository.dart';
 import 'screens/about_screen.dart';
 import 'screens/kos_list_screen.dart';
@@ -22,25 +24,58 @@ Future<void> main() async {
 
   await Supabase.initialize(
     url: SupabaseConfig.url,
-    anonKey: SupabaseConfig.anonKey,
+    publishableKey: SupabaseConfig.anonKey,
   );
 
+  final client = Supabase.instance.client;
   runApp(
     KosFinderApp(
-      kosRepository: SupabaseKosRepository(Supabase.instance.client),
+      kosRepository: SupabaseKosRepository(client),
+      authRepository: SupabaseAuthRepository(client),
     ),
   );
 }
 
+class _GuestAuthRepository implements AuthRepository {
+  @override
+  AuthUser? get currentUser => null;
+
+  @override
+  Stream<AuthUser?> get authStateChanges => const Stream.empty();
+
+  @override
+  Future<AuthUser> signIn({required String email, required String password}) {
+    throw const AuthFailure('Auth belum dikonfigurasi.');
+  }
+
+  @override
+  Future<AuthUser> signUp({required String email, required String password}) {
+    throw const AuthFailure('Auth belum dikonfigurasi.');
+  }
+
+  @override
+  Future<void> signOut() async {}
+}
+
 class KosFinderApp extends StatelessWidget {
   final KosRepository kosRepository;
+  final AuthRepository? authRepository;
 
-  const KosFinderApp({super.key, required this.kosRepository});
+  const KosFinderApp({
+    super.key,
+    required this.kosRepository,
+    this.authRepository,
+  });
 
   @override
   Widget build(BuildContext context) {
-    return ChangeNotifierProvider(
-      create: (_) => KosProvider(kosRepository),
+    return MultiProvider(
+      providers: [
+        ChangeNotifierProvider(create: (_) => KosProvider(kosRepository)),
+        ChangeNotifierProvider(
+          create: (_) => AuthProvider(authRepository ?? _GuestAuthRepository()),
+        ),
+      ],
       child: MaterialApp(
         title: 'KosFinder',
         debugShowCheckedModeBanner: false,

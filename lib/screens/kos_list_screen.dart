@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import '../providers/auth_provider.dart';
 import '../providers/kos_provider.dart';
 import '../utils/format_rupiah.dart';
 import '../widgets/kos_card.dart';
 import '../widgets/kos_filter_sheet.dart';
 import 'about_screen.dart';
+import 'auth_screen.dart';
 import 'kos_detail_screen.dart';
 
 class KosListScreen extends StatefulWidget {
@@ -57,9 +59,18 @@ class _KosListScreenState extends State<KosListScreen> {
     context.read<KosProvider>().resetFilters();
   }
 
+  Future<void> _handleLogout() async {
+    await context.read<AuthProvider>().logout();
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(content: Text('Berhasil keluar dari akun pemilik.')),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final provider = context.watch<KosProvider>();
+    final auth = context.watch<AuthProvider>();
 
     return Scaffold(
       appBar: AppBar(
@@ -67,6 +78,45 @@ class _KosListScreenState extends State<KosListScreen> {
         backgroundColor: Theme.of(context).colorScheme.primary,
         foregroundColor: Colors.white,
         actions: [
+          if (!auth.isLoggedIn)
+            TextButton.icon(
+              onPressed: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (_) => const AuthScreen()),
+                );
+              },
+              icon: const Icon(Icons.login, color: Colors.white, size: 18),
+              label: const Text('Pemilik', style: TextStyle(color: Colors.white)),
+            )
+          else
+            PopupMenuButton<String>(
+              tooltip: 'Akun Pemilik',
+              icon: const Icon(Icons.account_circle, color: Colors.white),
+              onSelected: (value) {
+                if (value == 'logout') _handleLogout();
+              },
+              itemBuilder: (_) => [
+                PopupMenuItem<String>(
+                  enabled: false,
+                  child: Text(
+                    auth.currentUser?.email ?? 'Pemilik',
+                    style: const TextStyle(fontWeight: FontWeight.bold),
+                  ),
+                ),
+                const PopupMenuDivider(),
+                const PopupMenuItem<String>(
+                  value: 'logout',
+                  child: Row(
+                    children: [
+                      Icon(Icons.logout, size: 18),
+                      SizedBox(width: 8),
+                      Text('Keluar'),
+                    ],
+                  ),
+                ),
+              ],
+            ),
           IconButton(
             tooltip: 'Muat Ulang',
             icon: const Icon(Icons.refresh),
@@ -86,6 +136,20 @@ class _KosListScreenState extends State<KosListScreen> {
       ),
       body: Column(
         children: [
+          if (auth.isLoggedIn)
+            Container(
+              width: double.infinity,
+              color: const Color(0xFFEFF6FF),
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+              child: Text(
+                'Masuk sebagai pemilik: ${auth.currentUser?.email ?? ''}',
+                style: const TextStyle(
+                  fontSize: 12.5,
+                  color: Color(0xFF1E3A8A),
+                  fontWeight: FontWeight.w500,
+                ),
+              ),
+            ),
           _buildSearchAndFilterBar(provider),
           if (provider.activeFilterCount > 0) _buildActiveFilterSummary(provider),
           Expanded(child: _buildBody(provider)),
