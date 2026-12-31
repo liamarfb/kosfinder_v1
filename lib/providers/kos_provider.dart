@@ -72,6 +72,8 @@ class KosProvider extends ChangeNotifier {
 
     try {
       _items = await _repository.fetchAllKos();
+    } on KosFailure catch (e) {
+      _error = e.message;
     } catch (_) {
       _error =
           'Gagal memuat data kos. Periksa koneksi internet Anda lalu coba lagi.';

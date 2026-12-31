@@ -32,14 +32,18 @@ class SupabaseKosRepository implements KosRepository {
 
   @override
   Future<List<Kos>> fetchAllKos() async {
-    final rows = await _client
-        .from('kos')
-        .select()
-        .order('created_at', ascending: false);
+    try {
+      final rows = await _client
+          .from('kos')
+          .select()
+          .order('created_at', ascending: false);
 
-    return (rows as List<dynamic>)
-        .map((row) => Kos.fromJson(Map<String, dynamic>.from(row as Map)))
-        .toList();
+      return (rows as List<dynamic>)
+          .map((row) => Kos.fromJson(Map<String, dynamic>.from(row as Map)))
+          .toList();
+    } on PostgrestException catch (e) {
+      throw KosFailure('Gagal memuat data kos dari server: ${e.message}');
+    }
   }
 
   @override

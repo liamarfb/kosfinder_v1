@@ -6,9 +6,13 @@ import 'package:kosfinder/repositories/kos_repository.dart';
 class _FakeKosRepository extends KosRepository {
   List<Kos> dataToReturn = [];
   bool shouldThrow = false;
+  KosFailure? failureToThrow;
 
   @override
   Future<List<Kos>> fetchAllKos() async {
+    if (failureToThrow != null) {
+      throw failureToThrow!;
+    }
     if (shouldThrow) {
       throw Exception('SocketException: offline');
     }
@@ -134,6 +138,17 @@ void main() {
       provider.resetFilters();
       expect(provider.hasActiveFilter, isFalse);
       expect(provider.filteredItems.length, 2);
+    });
+
+    test('Audit #2: menampilkan pesan KosFailure spesifik dari server saat loadKos gagal', () async {
+      final repo = _FakeKosRepository()
+        ..failureToThrow = const KosFailure('Gagal memuat data kos dari server: relation "kos" does not exist');
+      final provider = KosProvider(repo);
+
+      await provider.loadKos();
+
+      expect(provider.isLoading, isFalse);
+      expect(provider.error, contains('Gagal memuat data kos dari server'));
     });
   });
 }

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import '../models/kos.dart';
 import '../utils/format_rupiah.dart';
 
@@ -67,7 +68,7 @@ class _KosFilterSheetState extends State<KosFilterSheet> {
     Navigator.pop(
       context,
       KosFilterResult(
-        maxHarga: parsed ?? _maxHarga,
+        maxHarga: raw.isEmpty ? null : parsed,
         tipeKos: _tipeKos,
         fasilitas: _fasilitas,
       ),
@@ -134,8 +135,9 @@ class _KosFilterSheetState extends State<KosFilterSheet> {
             TextField(
               controller: _customHargaCtrl,
               keyboardType: TextInputType.number,
+              inputFormatters: [FilteringTextInputFormatter.digitsOnly],
               decoration: const InputDecoration(
-                labelText: 'Atau ketik harga maks (angka, mis. 2000000)',
+                labelText: 'Atau ketik harga maks (angka saja, mis. 2000000)',
                 border: OutlineInputBorder(),
                 isDense: true,
               ),
