@@ -31,6 +31,13 @@ class KosProvider extends ChangeNotifier {
   List<Kos> itemsByOwner(String ownerId) =>
       _items.where((k) => k.ownerId == ownerId).toList();
 
+  Kos? findById(String id) {
+    for (final item in _items) {
+      if (item.id == id) return item;
+    }
+    return null;
+  }
+
   bool get isLoading => _isLoading;
   bool get isSubmitting => _isSubmitting;
   String? get error => _error;
@@ -132,6 +139,15 @@ class KosProvider extends ChangeNotifier {
       _isSubmitting = false;
       notifyListeners();
     }
+  }
+
+  Future<bool> updateKamarTersedia(Kos kos, int newCount) async {
+    if (newCount < 0) {
+      _actionError = 'Jumlah kamar tidak boleh negatif (isi 0 jika penuh).';
+      notifyListeners();
+      return false;
+    }
+    return updateKos(kos.copyWith(kamarTersedia: newCount));
   }
 
   void setQuery(String value) {

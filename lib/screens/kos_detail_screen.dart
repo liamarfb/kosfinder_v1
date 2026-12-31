@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 import '../models/kos.dart';
+import '../providers/kos_provider.dart';
 import '../utils/format_rupiah.dart';
 
 class KosDetailScreen extends StatelessWidget {
@@ -9,8 +11,12 @@ class KosDetailScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final kamarBg = kos.isPenuh ? const Color(0xFFFEE2E2) : const Color(0xFFCCFBF1);
-    final kamarFg = kos.isPenuh ? const Color(0xFFB91C1C) : const Color(0xFF0F766E);
+    final provider = context.watch<KosProvider?>();
+    final currentKos = provider?.findById(kos.id) ?? kos;
+    final kamarBg =
+        currentKos.isPenuh ? const Color(0xFFFEE2E2) : const Color(0xFFCCFBF1);
+    final kamarFg =
+        currentKos.isPenuh ? const Color(0xFFB91C1C) : const Color(0xFF0F766E);
 
     return Scaffold(
       appBar: AppBar(
@@ -29,12 +35,12 @@ class KosDetailScreen extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  kos.nama,
+                  currentKos.nama,
                   style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
                 ),
                 const SizedBox(height: 8),
                 Text(
-                  formatRupiah(kos.harga),
+                  formatRupiah(currentKos.harga),
                   style: TextStyle(
                     fontSize: 18,
                     fontWeight: FontWeight.bold,
@@ -48,7 +54,7 @@ class KosDetailScreen extends StatelessWidget {
                   children: [
                     Chip(
                       avatar: const Icon(Icons.people_outline, size: 16),
-                      label: Text('Tipe: ${kos.tipeKos}'),
+                      label: Text('Tipe: ${currentKos.tipeKos}'),
                     ),
                     Container(
                       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
@@ -56,9 +62,22 @@ class KosDetailScreen extends StatelessWidget {
                         color: kamarBg,
                         borderRadius: BorderRadius.circular(20),
                       ),
-                      child: Text(
-                        kos.statusKamarLabel,
-                        style: TextStyle(color: kamarFg, fontWeight: FontWeight.w600),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Icon(
+                            currentKos.isPenuh
+                                ? Icons.block
+                                : Icons.meeting_room_outlined,
+                            size: 15,
+                            color: kamarFg,
+                          ),
+                          const SizedBox(width: 6),
+                          Text(
+                            currentKos.statusKamarLabel,
+                            style: TextStyle(color: kamarFg, fontWeight: FontWeight.w600),
+                          ),
+                        ],
                       ),
                     ),
                   ],
@@ -66,18 +85,18 @@ class KosDetailScreen extends StatelessWidget {
                 const Divider(height: 24),
                 const Text('Lokasi', style: TextStyle(fontWeight: FontWeight.bold)),
                 const SizedBox(height: 4),
-                Text('Area: ${kos.area}'),
-                Text('Alamat: ${kos.alamat}'),
+                Text('Area: ${currentKos.area}'),
+                Text('Alamat: ${currentKos.alamat}'),
                 const SizedBox(height: 16),
                 const Text('Fasilitas', style: TextStyle(fontWeight: FontWeight.bold)),
                 const SizedBox(height: 8),
-                if (kos.fasilitas.isEmpty)
+                if (currentKos.fasilitas.isEmpty)
                   const Text('Belum ada informasi fasilitas.')
                 else
                   Wrap(
                     spacing: 8,
                     runSpacing: 8,
-                    children: kos.fasilitas
+                    children: currentKos.fasilitas
                         .map((f) => Chip(label: Text(f)))
                         .toList(),
                   ),
@@ -85,7 +104,9 @@ class KosDetailScreen extends StatelessWidget {
                 const Text('Deskripsi', style: TextStyle(fontWeight: FontWeight.bold)),
                 const SizedBox(height: 4),
                 Text(
-                  kos.deskripsi.isEmpty ? 'Tidak ada deskripsi tambahan.' : kos.deskripsi,
+                  currentKos.deskripsi.isEmpty
+                      ? 'Tidak ada deskripsi tambahan.'
+                      : currentKos.deskripsi,
                   style: const TextStyle(height: 1.45),
                 ),
               ],

@@ -11,6 +11,25 @@ import 'kos_form_screen.dart';
 class MyKosScreen extends StatelessWidget {
   const MyKosScreen({super.key});
 
+  Future<void> _changeKamar(BuildContext context, Kos kos, int delta) async {
+    final nextCount = kos.kamarTersedia + delta;
+    final provider = context.read<KosProvider>();
+    final ok = await provider.updateKamarTersedia(kos, nextCount);
+    if (!context.mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(
+          ok
+              ? (nextCount == 0
+                  ? '"${kos.nama}" kini berstatus Penuh.'
+                  : 'Kamar tersedia "${kos.nama}" diperbarui menjadi $nextCount.')
+              : (provider.actionError ?? 'Gagal memperbarui jumlah kamar.'),
+        ),
+        backgroundColor: ok ? null : Colors.redAccent,
+      ),
+    );
+  }
+
   Future<void> _confirmAndDelete(BuildContext context, Kos kos) async {
     final confirmed = await showDialog<bool>(
       context: context,
@@ -155,6 +174,13 @@ class MyKosScreen extends StatelessWidget {
                     separatorBuilder: (_, _) => const SizedBox(height: 10),
                     itemBuilder: (context, index) {
                       final kos = myItems[index];
+                      final kamarBg = kos.isPenuh
+                          ? const Color(0xFFFEE2E2)
+                          : const Color(0xFFCCFBF1);
+                      final kamarFg = kos.isPenuh
+                          ? const Color(0xFFB91C1C)
+                          : const Color(0xFF0F766E);
+
                       return Card(
                         elevation: 1.5,
                         margin: EdgeInsets.zero,
@@ -162,44 +188,109 @@ class MyKosScreen extends StatelessWidget {
                           borderRadius: BorderRadius.circular(14),
                           side: BorderSide(color: Colors.blueGrey.shade100),
                         ),
-                        child: ListTile(
-                          contentPadding: const EdgeInsets.symmetric(
-                            horizontal: 14,
-                            vertical: 8,
-                          ),
-                          onTap: () {
-                            Navigator.push(
-                              context,
-                              MaterialPageRoute(builder: (_) => KosDetailScreen(kos: kos)),
-                            );
-                          },
-                          title: Text(
-                            kos.nama,
-                            style: const TextStyle(fontWeight: FontWeight.bold),
-                          ),
-                          subtitle: Text(
-                            '${kos.area} • ${formatRupiah(kos.harga)}\n${kos.tipeKos} • ${kos.statusKamarLabel}',
-                          ),
-                          isThreeLine: true,
-                          trailing: Row(
-                            mainAxisSize: MainAxisSize.min,
+                        child: Padding(
+                          padding: const EdgeInsets.all(12),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              IconButton(
-                                tooltip: 'Ubah Kos',
-                                icon: const Icon(Icons.edit_outlined, color: Color(0xFF1565C0)),
-                                onPressed: () {
-                                  Navigator.push(
-                                    context,
-                                    MaterialPageRoute(
-                                      builder: (_) => KosFormScreen(initialKos: kos),
+                              Row(
+                                children: [
+                                  Expanded(
+                                    child: InkWell(
+                                      onTap: () {
+                                        Navigator.push(
+                                          context,
+                                          MaterialPageRoute(
+                                            builder: (_) => KosDetailScreen(kos: kos),
+                                          ),
+                                        );
+                                      },
+                                      child: Column(
+                                        crossAxisAlignment: CrossAxisAlignment.start,
+                                        children: [
+                                          Text(
+                                            kos.nama,
+                                            style: const TextStyle(
+                                              fontWeight: FontWeight.bold,
+                                              fontSize: 15.5,
+                                            ),
+                                          ),
+                                          const SizedBox(height: 2),
+                                          Text(
+                                            '${kos.area} • ${formatRupiah(kos.harga)} • ${kos.tipeKos}',
+                                            style: TextStyle(
+                                              color: Colors.blueGrey.shade700,
+                                              fontSize: 12.5,
+                                            ),
+                                          ),
+                                        ],
+                                      ),
                                     ),
-                                  );
-                                },
+                                  ),
+                                  IconButton(
+                                    tooltip: 'Ubah Kos',
+                                    icon: const Icon(Icons.edit_outlined, color: Color(0xFF1565C0)),
+                                    onPressed: () {
+                                      Navigator.push(
+                                        context,
+                                        MaterialPageRoute(
+                                          builder: (_) => KosFormScreen(initialKos: kos),
+                                        ),
+                                      );
+                                    },
+                                  ),
+                                  IconButton(
+                                    tooltip: 'Hapus Kos',
+                                    icon: const Icon(Icons.delete_outline, color: Colors.redAccent),
+                                    onPressed: () => _confirmAndDelete(context, kos),
+                                  ),
+                                ],
                               ),
-                              IconButton(
-                                tooltip: 'Hapus Kos',
-                                icon: const Icon(Icons.delete_outline, color: Colors.redAccent),
-                                onPressed: () => _confirmAndDelete(context, kos),
+                              const Divider(height: 16),
+                              Row(
+                                children: [
+                                  const Text(
+                                    'Kamar:',
+                                    style: TextStyle(fontWeight: FontWeight.w600, fontSize: 13),
+                                  ),
+                                  const SizedBox(width: 8),
+                                  Container(
+                                    padding: const EdgeInsets.symmetric(
+                                      horizontal: 10,
+                                      vertical: 4,
+                                    ),
+                                    decoration: BoxDecoration(
+                                      color: kamarBg,
+                                      borderRadius: BorderRadius.circular(20),
+                                    ),
+                                    child: Text(
+                                      kos.statusKamarLabel,
+                                      style: TextStyle(
+                                        color: kamarFg,
+                                        fontWeight: FontWeight.w600,
+                                        fontSize: 12,
+                                      ),
+                                    ),
+                                  ),
+                                  const Spacer(),
+                                  IconButton.outlined(
+                                    visualDensity: VisualDensity.compact,
+                                    tooltip: 'Kurangi 1 kamar',
+                                    onPressed: (kosProvider.isSubmitting || kos.kamarTersedia <= 0)
+                                        ? null
+                                        : () => _changeKamar(context, kos, -1),
+                                    icon: const Icon(Icons.remove, size: 18),
+                                  ),
+                                  const SizedBox(width: 6),
+                                  IconButton.outlined(
+                                    visualDensity: VisualDensity.compact,
+                                    tooltip: 'Tambah 1 kamar',
+                                    onPressed: kosProvider.isSubmitting
+                                        ? null
+                                        : () => _changeKamar(context, kos, 1),
+                                    icon: const Icon(Icons.add, size: 18),
+                                  ),
+                                ],
                               ),
                             ],
                           ),

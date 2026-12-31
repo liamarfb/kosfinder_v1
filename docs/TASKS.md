@@ -31,4 +31,4 @@ Disusun per *vertical slice* dari `docs/PRD.md` dan `docs/ARCHITECTURE.md`. Seti
 ## Slice 5 — Ketersediaan Kamar (Bonus)
 | ID | Tujuan | Story & AC | File Boleh Diubah | Cara Menguji | Status |
 |---|---|---|---|---|---|
-| T11 | Tambah aksi cepat ubah `kamar_tersedia` (`>= 0`) di `MyKosScreen`/`KosFormScreen` & badge `"Penuh"` saat kamar `0` di daftar dan detail | US07-AC1, US07-AC2 | `lib/providers/kos_provider.dart`, `lib/screens/my_kos_screen.dart`, `lib/widgets/kos_card.dart`, `lib/screens/kos_detail_screen.dart`, `test/kamar_availability_test.dart` | `flutter test`; ubah kamar ke `0` -> tampil `"Penuh"` di daftar & detail; uji input `-1` ditolak | TODO |
+| T11 | Tambah aksi cepat ubah `kamar_tersedia` (`>= 0`) di `MyKosScreen`/`KosFormScreen` & badge `"Penuh"` saat kamar `0` di daftar dan detail | US07-AC1, US07-AC2 | `lib/providers/kos_provider.dart`, `lib/screens/my_kos_screen.dart`, `lib/widgets/kos_card.dart`, `lib/screens/kos_detail_screen.dart`, `test/kamar_availability_test.dart` | `flutter test`; ubah kamar ke `0` -> tampil `"Penuh"` di daftar & detail; uji input `-1` ditolak | DONE |

@@ -96,13 +96,24 @@ class KosCard extends StatelessWidget {
                       color: kamarBg,
                       borderRadius: BorderRadius.circular(20),
                     ),
-                    child: Text(
-                      kos.statusKamarLabel,
-                      style: TextStyle(
-                        color: kamarFg,
-                        fontWeight: FontWeight.w600,
-                        fontSize: 11.5,
-                      ),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Icon(
+                          kos.isPenuh ? Icons.block : Icons.meeting_room_outlined,
+                          size: 13,
+                          color: kamarFg,
+                        ),
+                        const SizedBox(width: 4),
+                        Text(
+                          kos.statusKamarLabel,
+                          style: TextStyle(
+                            color: kamarFg,
+                            fontWeight: FontWeight.w600,
+                            fontSize: 11.5,
+                          ),
+                        ),
+                      ],
                     ),
                   ),
                 ],
