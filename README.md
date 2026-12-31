@@ -1,17 +1,26 @@
-# kosfinder
+# KosFinder (Versi 1.0)
 
-A new Flutter project.
+Aplikasi mobile pencarian dan pengelolaan kos sekitar kampus Undiksha Singaraja, dibangun dengan **Flutter**, **Provider**, dan **Supabase** (Worksheet 11b).
 
-## Getting Started
+- **Identitas SE:** `2415051087 - Liam Arta Febrio` (Kelas `4 - PTI - IKI`)
+- **Dokumen Proyek:** `docs/PRD.md`, `docs/ARCHITECTURE.md`, `docs/TASKS.md`, `AGENTS.md`
 
-This project is a starting point for a Flutter application.
+## Cara Menjalankan (Tanpa Menulis Key di Kode)
+`SUPABASE_URL` dan `SUPABASE_ANON_KEY` dibaca dari `--dart-define` saat menjalankan aplikasi. **Jangan pernah** menuliskan key asli di kode, chat, atau commit ke Git.
 
-A few resources to get you started if this is your first Flutter project:
+Contoh perintah menjalankan dengan nilai **palsu** (ganti dengan nilai asli proyek Supabase Anda di terminal lokal):
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+```bash
+flutter run --dart-define=SUPABASE_URL=https://CONTOH-PROJECT.supabase.co --dart-define=SUPABASE_ANON_KEY=CONTOH_ANON_KEY_PALSU
+```
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+Untuk menjalankan di Chrome saat pengembangan:
+```bash
+flutter run -d chrome --dart-define=SUPABASE_URL=https://CONTOH-PROJECT.supabase.co --dart-define=SUPABASE_ANON_KEY=CONTOH_ANON_KEY_PALSU
+```
+
+## Pengujian
+```bash
+flutter analyze
+flutter test
+```
